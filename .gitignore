@@ -1,1 +1,5 @@
 /manim/
+.tasks/
+
+/node_modules/
+/dist/
