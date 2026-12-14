@@ -5,3 +5,5 @@
 /dist/
 /tools/
 /.serena/
+/packages/*/dist/
+/packages/*/*.tsbuildinfo
