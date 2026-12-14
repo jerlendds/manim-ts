@@ -9,6 +9,7 @@
   "keywords": [],
   "type": "commonjs",
   "dependencies": {
+    "@johnhenry/ecmanim": "^0.16.1",
     "manim-web": "^0.42.0"
   }
 }
