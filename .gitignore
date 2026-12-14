@@ -1,5 +1,7 @@
 /manim/
 .tasks/
 
-/node_modules/
+**/node_modules/
 /dist/
+/tools/
+/.serena/
