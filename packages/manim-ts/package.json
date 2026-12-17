@@ -1,0 +1,59 @@
+{
+  "name": "manim-ts",
+  "version": "1.0.0",
+  "description": "manim-ts is an animation engine for explanatory math videos. It's used to create precise animations programmatically.",
+  "homepage": "https://github.com/jerlendds/manim-ts#readme",
+  "bugs": {
+    "url": "https://github.com/jerlendds/manim-ts/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jerlendds/manim-ts.git",
+    "directory": "packages/manim-ts"
+  },
+  "license": "MIT",
+  "author": "jerlendds",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js",
+    "./config": "./dist/config.js",
+    "./media": "./dist/media.js",
+    "./assets": "./dist/assets.js",
+    "./latex": "./dist/utils/latex.js",
+    "./ratex": "./dist/mobject/svg/ratex.js",
+    "./ratex-node": "./dist/mobject/svg/ratex-node.js",
+    "./pathops": "./dist/utils/pathops-node.js",
+    "./pango": "./dist/utils/pango.js",
+    "./cli": "./dist/cli.js",
+    "./extract-scene": "./dist/extract-scene.js"
+  },
+  "files": [
+    "dist",
+    "assets/tex_templates.yml",
+    "assets/shaders",
+    "LICENSE.matplotlib.txt",
+    "LICENSE.manim.md"
+  ],
+  "dependencies": {
+    "pathkit-wasm": "1.0.0",
+    "ratex-wasm": "0.1.16",
+    "yaml": "2.9.1"
+  },
+  "bin": {
+    "manim-ts": "dist/cli.js"
+  },
+  "optionalDependencies": {
+    "playwright-core": "1.66.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "typescript": "7.0.2"
+  }
+}

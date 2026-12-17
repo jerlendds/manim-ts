@@ -1,52 +1,25 @@
 {
-  "name": "manim-ts",
+  "name": "manim-ts-workspace",
+  "private": true,
   "version": "1.0.0",
-  "description": "manim-ts is a TypeScript port of Manim. Manim is an animation engine for explanatory math videos. It’s used to create precise animations programmatically, as seen in the videos at 3Blue1Brown.",
-  "homepage": "https://github.com/jerlendds/manim-ts#readme",
-  "bugs": {
-    "url": "https://github.com/jerlendds/manim-ts/issues"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/jerlendds/manim-ts.git"
-  },
   "license": "MIT",
-  "author": "jerlendds",
   "type": "module",
-  "main": "./dist/index.js",
+  "workspaces": [
+    "packages/manim-ts",
+    "packages/studio"
+  ],
   "scripts": {
     "test": "npm run build && node --test tests/*.test.mjs",
-    "build": "tsc",
+    "build": "npm run build --workspaces",
     "test:gpu": "npm run build && node tests/gpu.mjs",
-    "check": "tsc --noEmit && npm run lint && prettier --check src tests tools/*.mjs examples tsconfig.json",
-    "lint": "node tools/lint.mjs",
+    "check": "npm run build -w manim-ts && npm run check --workspaces && npm run lint && prettier --check packages/*/src packages/*/tsconfig.json packages/studio/build.mjs packages/studio/default.css tests scripts/*.mjs tools/*.mjs examples tsconfig*.json",
     "bench": "npm run build && node tools/bench.mjs",
-    "format": "prettier --write src tests tools/*.mjs examples tsconfig.json",
+    "format": "prettier --write packages/*/src packages/*/tsconfig.json packages/studio/build.mjs packages/studio/default.css tests scripts/*.mjs tools/*.mjs examples tsconfig*.json",
     "test:hardware": "npm run build && MANIM_GPU=hardware node tests/gpu.mjs",
     "test:mutation": "npm run build && node tools/mutate.mjs"
   },
   "devDependencies": {
-    "@types/node": "24.13.6",
-    "@webgpu/types": "0.1.71",
-    "playwright-core": "1.56.1",
-    "prettier": "3.6.2",
-    "typescript": "5.9.3"
-  },
-  "types": "./dist/index.d.ts",
-  "exports": {
-    ".": "./dist/index.js",
-    "./config": "./dist/config.js",
-    "./media": "./dist/media.js",
-    "./latex": "./dist/latex.js",
-    "./pathops": "./dist/pathops-node.js",
-    "./pango": "./dist/pango.js"
-  },
-  "files": [
-    "dist",
-    "LICENSE.manim.md"
-  ],
-  "dependencies": {
-    "pathkit-wasm": "1.0.0",
-    "yaml": "2.9.1"
+    "prettier": "3.10.3",
+    "typescript": "7.0.2"
   }
 }
