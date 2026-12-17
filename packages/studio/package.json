@@ -1,0 +1,36 @@
+{
+  "name": "manim-ts-studio",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Headless inline TypeScript editor and isolated WebGL 2 / WebGPU previews for manim-ts.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jerlendds/manim-ts.git",
+    "directory": "packages/studio"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./default.css": "./default.css"
+  },
+  "files": [
+    "dist",
+    "default.css"
+  ],
+  "scripts": {
+    "build": "tsc -b && node build.mjs",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "manim-ts": "1.0.0",
+    "esbuild": "0.28.1",
+    "typescript": "7.0.2",
+    "typescript-js": "npm:typescript@6.0.3"
+  }
+}

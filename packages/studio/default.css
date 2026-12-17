@@ -1,0 +1,106 @@
+/* Optional DOM adapter theme. No document-level resets or external fonts. */
+.manim-studio {
+  --studio-bg: #11151e;
+  --studio-panel: #181f2b;
+  --studio-rule: #303b4b;
+  --studio-text: #e4ebf4;
+  --studio-muted: #a7b4c7;
+  --studio-accent: #72e2cc;
+  --studio-error: #ffada3;
+  color-scheme: dark;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  overflow: hidden;
+  color: var(--studio-text);
+  background: var(--studio-bg);
+  border: 1px solid var(--studio-rule);
+  border-radius: 0.75rem;
+  font:
+    0.875rem/1.5 system-ui,
+    sans-serif;
+  container-type: inline-size;
+}
+.manim-studio__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.75rem;
+  grid-column: 1 / -1;
+  background: var(--studio-panel);
+  border-bottom: 1px solid var(--studio-rule);
+}
+.manim-studio :is(button, select) {
+  cursor: pointer;
+  padding: 0.375rem 0.875rem;
+  border: 1px solid var(--studio-rule);
+  border-radius: 0.375rem;
+  color: inherit;
+  background: var(--studio-bg);
+  font: inherit;
+}
+.manim-studio button:first-child {
+  background: var(--studio-accent);
+  color: var(--studio-bg);
+  font-weight: 650;
+}
+.manim-studio :is(button, select):hover {
+  border-color: var(--studio-accent);
+}
+.manim-studio :is(button, select, textarea, iframe):focus-visible {
+  outline: 2px solid var(--studio-accent);
+  outline-offset: -2px;
+}
+.manim-studio output {
+  color: var(--studio-muted);
+  margin-inline-start: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.manim-studio[data-status="error"] output {
+  color: var(--studio-error);
+}
+.manim-studio[data-status="playing"] output {
+  color: var(--studio-accent);
+}
+.manim-studio textarea {
+  box-sizing: border-box;
+  font:
+    0.875rem/1.65 ui-monospace,
+    monospace;
+  tab-size: 2;
+  display: block;
+  width: 100%;
+  min-height: 16rem;
+  padding: 1rem;
+  resize: vertical;
+  color: var(--studio-text);
+  caret-color: var(--studio-accent);
+  background: var(--studio-bg);
+  border: 0;
+  border-inline-end: 1px solid var(--studio-rule);
+  border-radius: 0;
+}
+.manim-studio__preview {
+  background: #10141c;
+  display: grid;
+  align-items: center;
+  min-width: 0;
+}
+.manim-studio [data-manim-preview] {
+  display: block;
+  border: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--studio-aspect, 16/9);
+}
+@container (max-width: 46rem) {
+  .manim-studio textarea,
+  .manim-studio__preview {
+    grid-column: 1 / -1;
+  }
+  .manim-studio textarea {
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--studio-rule);
+  }
+}
